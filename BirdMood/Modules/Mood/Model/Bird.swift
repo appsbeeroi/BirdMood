@@ -1,6 +1,6 @@
 import SwiftUI
 
-struct Bird: Identifiable, Equatable {
+struct Bird: Identifiable, Equatable, Hashable {
     let id: Int
     let name: String
     let mood: String
