@@ -26,6 +26,7 @@ struct StatisticView: View {
                             maxPeak
                         }
                         .padding(.horizontal, 20)
+                        .padding(.bottom, 110)
                         
                         Color.clear
                             .frame(height: 80)

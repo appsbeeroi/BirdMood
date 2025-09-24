@@ -16,13 +16,12 @@ final class StatisticViewModel: ObservableObject {
     init() {
         observePeriod()
     }
-    
+
     func loadBirds() {
         Task { [weak self] in
             guard let self else { return }
             let allMoodsUD = self.preferencesStore.load([MoodUD].self, from: .mood) ?? []
-//            let allMoods = allMoodsUD.map { Mood(from: $0 )}
-            let allMoods = Mood.lastMonthSample
+            let allMoods = allMoodsUD.map { Mood(from: $0 )}
             let calendar = Calendar.current
             
             guard let preiousDate = calendar.date(

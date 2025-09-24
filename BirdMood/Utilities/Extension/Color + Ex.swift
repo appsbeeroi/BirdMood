@@ -20,4 +20,34 @@ extension Color {
             opacity: 1
         )
     }
+    
+    func toHex(includeAlpha: Bool = false) -> String? {
+        let uiColor = UIColor(self)
+        
+        var r: CGFloat = 0
+        var g: CGFloat = 0
+        var b: CGFloat = 0
+        var a: CGFloat = 0
+        
+        guard uiColor.getRed(&r, green: &g, blue: &b, alpha: &a) else {
+            return nil
+        }
+        
+        if includeAlpha {
+            return String(
+                format: "#%02lX%02lX%02lX%02lX",
+                lroundf(Float(r * 255)),
+                lroundf(Float(g * 255)),
+                lroundf(Float(b * 255)),
+                lroundf(Float(a * 255))
+            )
+        } else {
+            return String(
+                format: "#%02lX%02lX%02lX",
+                lroundf(Float(r * 255)),
+                lroundf(Float(g * 255)),
+                lroundf(Float(b * 255))
+            )
+        }
+    }
 }

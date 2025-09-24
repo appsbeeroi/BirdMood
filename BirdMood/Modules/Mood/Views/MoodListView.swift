@@ -65,7 +65,7 @@ struct MoodListView: View {
                     isShowCompleteView.toggle()
                 }
             }
-            .presentationDetents([.medium])
+            .presentationDetents([UIScreen.isSE ? .large : .medium])
             .onDisappear {
                 if mood == nil {
                     selectedBird = nil

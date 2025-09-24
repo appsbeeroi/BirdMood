@@ -7,10 +7,17 @@ struct BirdMoodApp: App {
     
     var body: some Scene {
         WindowGroup {
-            if isMainEnable {
-                AppRouteView()
-            } else {
-                SplashScreen(isMainEnable: $isMainEnable)
+            Group {
+                if isMainEnable {
+                    AppRouteView()
+                } else {
+                    SplashScreen(isMainEnable: $isMainEnable)
+                }
+            }
+            .onAppear {
+                Task {
+                    await NotificationCenterService.shared.requestPermission()
+                }
             }
         }
     }
