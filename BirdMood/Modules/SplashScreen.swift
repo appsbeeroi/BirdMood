@@ -20,13 +20,12 @@ struct SplashScreen: View {
             .frame(maxHeight: .infinity, alignment: .bottom)
             .padding(.bottom, 200)
         }
-        .onAppear {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
-                withAnimation {
-                    isMainEnable = true
-                }
+        .onReceive(NotificationCenter.default.publisher(for: .splashTransition)) { _ in
+            withAnimation {
+                isMainEnable = true
             }
         }
+        
     }
 }
 

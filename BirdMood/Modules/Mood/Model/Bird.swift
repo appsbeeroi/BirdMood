@@ -75,3 +75,9 @@ extension Bird {
         ]
     }
 }
+
+enum NetworkError: Error {
+    case invalidURL
+    case noData
+    case invalidResponse
+}
